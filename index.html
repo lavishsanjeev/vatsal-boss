@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vatsal Vats - Young Boss of the North</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial Black', Arial, sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d1b1b 100%);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(0, 0, 0, 0.9);
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid #dc2626;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #dc2626;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #dc2626;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            background: 
+                linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+                repeating-linear-gradient(
+                    45deg,
+                    transparent,
+                    transparent 10px,
+                    rgba(220, 38, 38, 0.1) 10px,
+                    rgba(220, 38, 38, 0.1) 20px
+                );
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 200px;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 200"><polygon fill="%23000" points="0,200 0,100 100,120 200,80 300,100 400,60 500,90 600,50 700,80 800,40 900,70 1000,30 1100,60 1200,20 1200,200"/></svg>') repeat-x;
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            animation: slideIn 1s ease-out;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            color: #dc2626;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.8);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        .hero-text h2 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #fbbf24;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .hero-image {
+            text-align: center;
+        }
+
+        .profile-img {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            border: 5px solid #dc2626;
+            box-shadow: 0 0 30px rgba(220, 38, 38, 0.5);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 0;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 50px;
+            color: #dc2626;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        /* Bio Section */
+        .bio {
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+        }
+
+        .bio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .bio-card {
+            background: linear-gradient(135deg, #1f1f1f, #2d1b1b);
+            padding: 30px;
+            border-radius: 10px;
+            border: 2px solid #dc2626;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s;
+        }
+
+        .bio-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .bio-card h3 {
+            color: #fbbf24;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .territories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .territory {
+            background: #dc2626;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            background: rgba(220, 38, 38, 0.1);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            height: 200px;
+            background: linear-gradient(135deg, #1f1f1f, #2d1b1b);
+            border: 2px solid #dc2626;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-item:hover {
+            box-shadow: 0 15px 40px rgba(220, 38, 38, 0.5);
+        }
+
+        /* Footer */
+        footer {
+            background: #000;
+            padding: 40px 0;
+            text-align: center;
+            border-top: 2px solid #dc2626;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 20px;
+        }
+
+        .contact-item {
+            color: #fbbf24;
+            font-weight: bold;
+        }
+
+        /* Animations */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.8), 0 0 20px rgba(220, 38, 38, 0.5);
+            }
+            to {
+                text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.8), 0 0 30px rgba(220, 38, 38, 0.8);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        /* Flower Animation Overlay */
+        .flower-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10000;
+            pointer-events: none;
+            opacity: 1;
+            transition: opacity 1s ease-out;
+        }
+
+        .flower-overlay.fade-out {
+            opacity: 0;
+        }
+
+        .flower {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            animation: bloom 4s ease-out forwards;
+        }
+
+        .flower::before,
+        .flower::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .flower::before {
+            background: radial-gradient(circle, #ff6b9d, #ff8fab);
+            animation: petal1 4s ease-out;
+        }
+
+        .flower::after {
+            background: radial-gradient(circle, #ffd93d, #ffb347);
+            width: 15px;
+            height: 15px;
+            animation: petal2 4s ease-out;
+        }
+
+        .flower.pink::before { background: radial-gradient(circle, #ff6b9d, #ff8fab); }
+        .flower.yellow::before { background: radial-gradient(circle, #ffd93d, #ffb347); }
+        .flower.orange::before { background: radial-gradient(circle, #ff8c42, #ffa726); }
+        .flower.red::before { background: radial-gradient(circle, #ff5722, #ff7043); }
+
+        @keyframes bloom {
+            0% {
+                transform: scale(0) rotate(0deg) translateY(100vh);
+                opacity: 0;
+            }
+            20% {
+                opacity: 1;
+                transform: scale(0.5) rotate(90deg) translateY(50vh);
+            }
+            60% {
+                transform: scale(1) rotate(180deg) translateY(20vh);
+            }
+            100% {
+                transform: scale(0.8) rotate(360deg) translateY(-20vh);
+                opacity: 0;
+            }
+        }
+
+        @keyframes petal1 {
+            0%, 100% { transform: translate(-50%, -50%) scale(0); }
+            50% { transform: translate(-50%, -50%) scale(1.2); }
+        }
+
+        @keyframes petal2 {
+            0%, 100% { transform: translate(-50%, -50%) scale(0); }
+            60% { transform: translate(-50%, -50%) scale(1); }
+        }
+
+        /* Tic Tac Toe Game */
+        #tic-tac-toe-container {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto;
+            border: 2px solid #dc2626;
+        }
+
+        .game-title {
+            text-align: center;
+            color: #dc2626;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        .game-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            border: 1px solid #dc2626;
+        }
+
+        .current-player {
+            font-weight: bold;
+            color: #fbbf24;
+        }
+
+        .score {
+            font-size: 0.9rem;
+            color: #fff;
+        }
+
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .cell {
+            aspect-ratio: 1;
+            background: rgba(0, 0, 0, 0.7);
+            border: 2px solid #dc2626;
+            border-radius: 15px;
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+        }
+
+        .cell:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(220, 38, 38, 0.3);
+            background: rgba(220, 38, 38, 0.2);
+        }
+
+        .cell.x {
+            color: #2196f3;
+            background: rgba(33, 150, 243, 0.2);
+        }
+
+        .cell.o {
+            color: #4caf50;
+            background: rgba(76, 175, 80, 0.2);
+        }
+
+        .cell:disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        .reset-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #dc2626, #991b1b);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .reset-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 20000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1f1f1f, #2d1b1b);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            animation: modalPop 0.3s ease-out;
+            border: 2px solid #dc2626;
+        }
+
+        .modal h2 {
+            color: #dc2626;
+            margin-bottom: 15px;
+            font-size: 2rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        .modal p {
+            color: #fff;
+            margin-bottom: 20px;
+        }
+
+        .modal button {
+            padding: 10px 20px;
+            background: #dc2626;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+        }
+
+        @keyframes modalPop {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #dc2626;
+            animation: confetti-fall 3s linear infinite;
+        }
+
+        .confetti:nth-child(odd) { background: #fbbf24; }
+        .confetti:nth-child(3n) { background: #4caf50; }
+        .confetti:nth-child(4n) { background: #2196f3; }
+
+        @keyframes confetti-fall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .profile-img {
+                width: 200px;
+                height: 200px;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            #tic-tac-toe-container {
+                padding: 20px;
+                margin: 10px;
+            }
+            
+            .cell {
+                font-size: 1.5rem;
+            }
+            
+            .flower {
+                width: 30px;
+                height: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Flower Animation Overlay -->
+    <div class="flower-overlay" id="flowerOverlay"></div>
+    <header>
+        <nav class="container">
+            <div class="logo">VV</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#bio">Bio</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#game">Game</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>VATSAL VATS</h1>
+                    <h2>Young Boss of the North</h2>
+                    <p>Ruling the streets of NCR with style and swagger. From Gurugram to Delhi, the name echoes through every corner.</p>
+                </div>
+                <div class="hero-image">
+                    <img src="vatsal 5.jpg" alt="Vatsal Vats" class="profile-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="bio" class="bio">
+        <div class="container">
+            <h2 class="section-title">THE PROFILE</h2>
+            <div class="bio-grid">
+                <div class="bio-card">
+                    <h3>Personal Details</h3>
+                    <p><strong>Name:</strong> Vatsal Vats</p>
+                    <p><strong>Age:</strong> 10 Years</p>
+                    <p><strong>Status:</strong> Young Boss</p>
+                </div>
+                <div class="bio-card">
+                    <h3>Territory Control</h3>
+                    <p>Commanding respect across the NCR region with strategic operations in key locations.</p>
+                    <div class="territories">
+                        <span class="territory">Gurugram</span>
+                        <span class="territory">Chandigarh</span>
+                        <span class="territory">Panchkula</span>
+                        <span class="territory">Delhi</span>
+                    </div>
+                </div>
+                <div class="bio-card">
+                    <h3>The Legend</h3>
+                    <p>At just 10 years old, already making waves in the northern territories. Known for strategic thinking and unwavering loyalty to the crew.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="gallery">
+        <div class="container">
+            <h2 class="section-title">GALLERY</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item"><img src="vatsal 1.jpg" alt="Vatsal Vats Photo 1"></div>
+                <div class="gallery-item"><img src="vatsal 2.jpg" alt="Vatsal Vats Photo 2"></div>
+                <div class="gallery-item"><img src="vatsal 3.jpg" alt="Vatsal Vats Photo 3"></div>
+                <div class="gallery-item"><img src="vatsal 4.jpg" alt="Vatsal Vats Photo 4"></div>
+                <div class="gallery-item"><img src="vatsal 5.jpg" alt="Vatsal Vats Photo 5"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tic Tac Toe Game Section -->
+    <section class="bio">
+        <div class="container">
+            <h2 class="section-title">🎮 GAME ZONE 🎮</h2>
+            <div id="tic-tac-toe-container">
+                <h3 class="game-title">Tic Tac Toe</h3>
+                
+                <div class="game-info">
+                    <div class="current-player">
+                        Current Player: <span id="currentPlayer">X</span>
+                    </div>
+                    <div class="score">
+                        X: <span id="scoreX">0</span> | O: <span id="scoreO">0</span> | Draws: <span id="scoreDraw">0</span>
+                    </div>
+                </div>
+                
+                <div class="game-grid" id="gameGrid">
+                    <button class="cell" data-index="0"></button>
+                    <button class="cell" data-index="1"></button>
+                    <button class="cell" data-index="2"></button>
+                    <button class="cell" data-index="3"></button>
+                    <button class="cell" data-index="4"></button>
+                    <button class="cell" data-index="5"></button>
+                    <button class="cell" data-index="6"></button>
+                    <button class="cell" data-index="7"></button>
+                    <button class="cell" data-index="8"></button>
+                </div>
+                
+                <button class="reset-btn" onclick="resetGame()">Reset Game</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal for Game Results -->
+    <div class="modal" id="gameModal">
+        <div class="modal-content">
+            <h2 id="modalTitle">Game Over!</h2>
+            <p id="modalMessage">Result message here</p>
+            <button onclick="closeModal()">Continue Playing</button>
+        </div>
+    </div>
+
+    <footer id="contact">
+        <div class="container">
+            <h2 class="section-title">CONTACT THE BOSS</h2>
+            <div class="contact-info">
+                <div class="contact-item">📧 boss@vatsalvats.com</div>
+                <div class="contact-item">📱 +91 9813995755</div>
+                <div class="contact-item">📍 NCR Region</div>
+            </div>
+            <p>&copy; 2025 Vatsal Vats - Young Boss of the North. All territories reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll effect to sections
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Add some interactive effects
+        document.querySelectorAll('.bio-card, .gallery-item').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.boxShadow = '0 15px 40px rgba(220, 38, 38, 0.3)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.5)';
+            });
+        });
+
+        // Flower Animation Script
+        function createFlowerAnimation() {
+            const overlay = document.getElementById('flowerOverlay');
+            const colors = ['pink', 'yellow', 'orange', 'red'];
+            
+            for (let i = 0; i < 20; i++) {
+                const flower = document.createElement('div');
+                flower.className = `flower ${colors[Math.floor(Math.random() * colors.length)]}`;
+                flower.style.left = Math.random() * 100 + '%';
+                flower.style.animationDelay = Math.random() * 2 + 's';
+                overlay.appendChild(flower);
+            }
+            
+            setTimeout(() => {
+                overlay.classList.add('fade-out');
+                setTimeout(() => {
+                    overlay.style.display = 'none';
+                }, 1000);
+            }, 4500);
+        }
+
+        // Tic Tac Toe Game Logic
+        let currentPlayer = 'X';
+        let gameBoard = ['', '', '', '', '', '', '', '', ''];
+        let gameActive = true;
+        let scores = { X: 0, O: 0, draw: 0 };
+
+        const winningConditions = [
+            [0, 1, 2], [3, 4, 5], [6, 7, 8],
+            [0, 3, 6], [1, 4, 7], [2, 5, 8],
+            [0, 4, 8], [2, 4, 6]
+        ];
+
+        function initializeGame() {
+            const cells = document.querySelectorAll('.cell');
+            cells.forEach((cell, index) => {
+                cell.addEventListener('click', () => handleCellClick(index));
+            });
+            updateDisplay();
+        }
+
+        function handleCellClick(index) {
+            if (gameBoard[index] !== '' || !gameActive) return;
+            
+            gameBoard[index] = currentPlayer;
+            const cell = document.querySelector(`[data-index="${index}"]`);
+            cell.textContent = currentPlayer;
+            cell.classList.add(currentPlayer.toLowerCase());
+            cell.disabled = true;
+            
+            if (checkWinner()) {
+                gameActive = false;
+                scores[currentPlayer]++;
+                updateDisplay();
+                showModal(`Player ${currentPlayer} Wins! 🎉`, `Congratulations! ${currentPlayer} is the winner!`);
+                createConfetti();
+            } else if (gameBoard.every(cell => cell !== '')) {
+                gameActive = false;
+                scores.draw++;
+                updateDisplay();
+                showModal("It's a Draw! 🤝", "Great game! Nobody wins this time.");
+            } else {
+                currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
+                updateDisplay();
+            }
+        }
+
+        function checkWinner() {
+            return winningConditions.some(condition => {
+                const [a, b, c] = condition;
+                return gameBoard[a] && gameBoard[a] === gameBoard[b] && gameBoard[a] === gameBoard[c];
+            });
+        }
+
+        function resetGame() {
+            gameBoard = ['', '', '', '', '', '', '', '', ''];
+            gameActive = true;
+            currentPlayer = 'X';
+            
+            const cells = document.querySelectorAll('.cell');
+            cells.forEach(cell => {
+                cell.textContent = '';
+                cell.disabled = false;
+                cell.classList.remove('x', 'o');
+            });
+            
+            updateDisplay();
+        }
+
+        function updateDisplay() {
+            document.getElementById('currentPlayer').textContent = currentPlayer;
+            document.getElementById('currentPlayer').style.color = currentPlayer === 'X' ? '#2196f3' : '#4caf50';
+            document.getElementById('scoreX').textContent = scores.X;
+            document.getElementById('scoreO').textContent = scores.O;
+            document.getElementById('scoreDraw').textContent = scores.draw;
+        }
+
+        function showModal(title, message) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalMessage').textContent = message;
+            document.getElementById('gameModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('gameModal').style.display = 'none';
+        }
+
+        function createConfetti() {
+            const modal = document.getElementById('gameModal');
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.animationDelay = Math.random() * 3 + 's';
+                modal.appendChild(confetti);
+                
+                setTimeout(() => confetti.remove(), 3000);
+            }
+        }
+
+        // Initialize flower animation and game on page load
+        window.addEventListener('load', () => {
+            createFlowerAnimation();
+            initializeGame();
+        });
+    </script>
+</body>
+</html>
